@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Курс Таро — Старшие Арканы | Школа Таро и Эзотерики</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+  :root {
+    --gold: #D4AF37;
+    --gold-light: #F0D878;
+    --gold-dark: #B8960C;
+    --purple: #4A1C6F;
+    --purple-light: #7B3FA0;
+    --purple-dark: #2D0E4A;
+    --black: #0D0D0D;
+    --black-light: #1A1A2E;
+    --cream: #F5F0E8;
+    --red-accent: #C41E3A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--black);
+    color: var(--cream);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* Stars background */
+  .stars {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 2s infinite ease-in-out alternate;
+  }
+  @keyframes twinkle {
+    0% { opacity: 0.2; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1.2); }
+  }
+
+  /* Header */
+  .header {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 60px 20px 40px;
+    background: linear-gradient(180deg, rgba(74,28,111,0.3) 0%, transparent 100%);
+  }
+  .header-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    color: var(--black);
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 8px 24px;
+    border-radius: 30px;
+    margin-bottom: 24px;
+    animation: pulse-badge 2s infinite;
+  }
+  @keyframes pulse-badge {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(212,175,55,0.4); }
+    50% { box-shadow: 0 0 20px 5px rgba(212,175,55,0.2); }
+  }
+  .header h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .header-sub {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: rgba(245,240,232,0.7);
+    font-style: italic;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* Cards showcase */
+  .cards-showcase {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+    min-height: 320px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .card-item {
+    width: 140px;
+    height: 240px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, var(--purple), var(--purple-dark));
+    border: 2px solid var(--gold);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    text-align: center;
+    transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5), 0 0 20px rgba(212,175,55,0.1);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .card-item:nth-child(1) { transform: rotate(-12deg) translateX(20px); }
+  .card-item:nth-child(2) { transform: rotate(-4deg) translateX(10px); }
+  .card-item:nth-child(3) { transform: rotate(4deg) translateX(-10px); }
+  .card-item:nth-child(4) { transform: rotate(12deg) translateX(-20px); }
+  .card-item:hover {
+    transform: translateY(-20px) scale(1.08) !important;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.6), 0 0 40px rgba(212,175,55,0.3);
+    z-index: 20;
+  }
+  .card-num {
+    font-family: 'Cinzel', serif;
+    font-size: 28px;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    color: var(--cream);
+    line-height: 1.3;
+  }
+  .card-icon {
+    font-size: 36px;
+    margin-bottom: 8px;
+  }
+
+  /* Price block */
+  .price-block {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 40px 20px;
+  }
+  .price-old {
+    font-size: 22px;
+    color: rgba(245,240,232,0.4);
+    text-decoration: line-through;
+    text-decoration-color: var(--red-accent);
+    margin-bottom: 8px;
+  }
+  .price-current {
+    font-family: 'Cinzel', serif;
+    font-size: 64px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    text-shadow: 0 0 30px rgba(212,175,55,0.3);
+    animation: price-glow 2s infinite alternate;
+  }
+  @keyframes price-glow {
+    0% { text-shadow: 0 0 20px rgba(212,175,55,0.2); }
+    100% { text-shadow: 0 0 40px rgba(212,175,55,0.5), 0 0 60px rgba(212,175,55,0.2); }
+  }
+  .price-label {
+    font-size: 16px;
+    color: rgba(245,240,232,0.6);
+    margin-top: 8px;
+  }
+
+  /* Payment buttons */
+  .payment-options {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .payment-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 18px 50px;
+    font-family: 'Cinzel', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--black);
+    background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    text-decoration: none;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 30px rgba(212,175,55,0.3);
+    position: relative;
+    overflow: hidden;
+    min-width: 320px;
+  }
+  .payment-btn::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s ease;
+  }
+  .payment-btn:hover::after { left: 100%; }
+  .payment-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(212,175,55,0.5);
+  }
+  .payment-btn-secondary {
+    background: transparent;
+    color: var(--gold);
+    border: 2px solid var(--gold);
+    font-size: 14px;
+    padding: 14px 40px;
+    min-width: 280px;
+  }
+  .payment-btn-secondary:hover {
+    background: rgba(212,175,55,0.1);
+    color: var(--gold-light);
+  }
+  .payment-icons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+  .payment-icon {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(212,175,55,0.2);
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 13px;
+    color: rgba(245,240,232,0.6);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Sections */
+  .section {
+    position: relative;
+    z-index: 10;
+    padding: 50px 20px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: 28px;
+    text-align: center;
+    color: var(--gold);
+    margin-bottom: 32px;
+  }
+  .features {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .feature {
+    background: linear-gradient(135deg, rgba(74,28,111,0.4), rgba(45,14,74,0.3));
+    border: 1px solid rgba(212,175,55,0.2);
+    border-radius: 16px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    transition: all 0.3s ease;
+  }
+  .feature:hover {
+    border-color: rgba(212,175,55,0.5);
+    transform: translateX(5px);
+    box-shadow: 0 5px 20px rgba(212,175,55,0.1);
+  }
+  .feature-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .feature-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--gold-light);
+    margin-bottom: 4px;
+  }
+  .feature-text p {
+    font-size: 14px;
+    color: rgba(245,240,232,0.7);
+    line-height: 1.5;
+  }
+
+  /* Lessons */
+  .lessons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .lesson {
+    background: linear-gradient(135deg, rgba(212,175,55,0.1), rgba(74,28,111,0.2));
+    border: 1px solid rgba(212,175,55,0.3);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+  .lesson:hover {
+    background: linear-gradient(135deg, rgba(212,175,55,0.2), rgba(74,28,111,0.3));
+    transform: scale(1.03);
+  }
+  .lesson-num {
+    font-family: 'Cinzel', serif;
+    font-size: 24px;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .lesson-title {
+    font-size: 14px;
+    color: var(--cream);
+    margin-top: 4px;
+  }
+
+  /* Reviews */
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .review-card {
+    background: linear-gradient(135deg, rgba(74,28,111,0.3), rgba(45,14,74,0.2));
+    border: 1px solid rgba(212,175,55,0.15);
+    border-radius: 16px;
+    padding: 24px;
+    transition: all 0.3s ease;
+  }
+  .review-card:hover {
+    border-color: rgba(212,175,55,0.4);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+  .review-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .review-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--purple-light), var(--gold-dark));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .review-meta {
+    flex: 1;
+  }
+  .review-name {
+    font-weight: 600;
+    color: var(--gold-light);
+    font-size: 15px;
+  }
+  .review-course {
+    font-size: 12px;
+    color: rgba(245,240,232,0.5);
+  }
+  .review-stars {
+    color: var(--gold);
+    font-size: 14px;
+    letter-spacing: 2px;
+  }
+  .review-text {
+    font-size: 14px;
+    color: rgba(245,240,232,0.8);
+    line-height: 1.7;
+    font-style: italic;
+  }
+  .review-result {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(212,175,55,0.1);
+    font-size: 13px;
+    color: var(--gold);
+  }
+
+  /* Upsell */
+  .upsell {
+    background: linear-gradient(135deg, rgba(196,30,58,0.15), rgba(74,28,111,0.3));
+    border: 2px solid rgba(196,30,58,0.4);
+    border-radius: 20px;
+    padding: 40px 30px;
+    margin: 40px auto;
+    max-width: 700px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .upsell-badge {
+    display: inline-block;
+    background: var(--red-accent);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  .upsell h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 24px;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .upsell-list {
+    text-align: left;
+    max-width: 500px;
+    margin: 20px auto;
+    list-style: none;
+  }
+  .upsell-list li {
+    padding: 8px 0;
+    font-size: 15px;
+    color: rgba(245,240,232,0.85);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .upsell-list li::before {
+    content: '🔮';
+    font-size: 16px;
+  }
+  .upsell-price-old {
+    font-size: 20px;
+    color: rgba(245,240,232,0.4);
+    text-decoration: line-through;
+    text-decoration-color: var(--red-accent);
+  }
+  .upsell-price-new {
+    font-family: 'Cinzel', serif;
+    font-size: 48px;
+    color: var(--gold);
+    font-weight: 700;
+    margin: 8px 0;
+  }
+  .upsell-save {
+    display: inline-block;
+    background: rgba(212,175,55,0.2);
+    color: var(--gold-light);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+
+  /* Upsell payment */
+  .upsell-payment {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(212,175,55,0.15);
+  }
+  .upsell-payment-title {
+    font-size: 14px;
+    color: rgba(245,240,232,0.6);
+    margin-bottom: 12px;
+  }
+
+  /* Timer */
+  .timer {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .timer-item {
+    text-align: center;
+  }
+  .timer-num {
+    font-family: 'Cinzel', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--gold);
+    background: rgba(0,0,0,0.4);
+    border-radius: 8px;
+    padding: 8px 12px;
+    min-width: 60px;
+    display: inline-block;
+  }
+  .timer-label {
+    font-size: 11px;
+    color: rgba(245,240,232,0.5);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+
+  /* Guarantee */
+  .guarantee {
+    text-align: center;
+    padding: 30px 20px;
+    border-top: 1px solid rgba(212,175,55,0.1);
+    margin-top: 20px;
+  }
+  .guarantee-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+  }
+  .guarantee h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .guarantee p {
+    font-size: 14px;
+    color: rgba(245,240,232,0.6);
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 30px 20px;
+    border-top: 1px solid rgba(212,175,55,0.1);
+    color: rgba(245,240,232,0.3);
+    font-size: 12px;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .header h1 { font-size: 28px; }
+    .price-current { font-size: 48px; }
+    .card-item { width: 100px; height: 180px; }
+    .lessons { grid-template-columns: 1fr; }
+    .upsell h2 { font-size: 20px; }
+    .upsell-price-new { font-size: 36px; }
+    .payment-btn { min-width: 280px; font-size: 15px; padding: 16px 30px; }
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- Stars background -->
+<div class="stars" id="starsContainer"></div>
+
+<!-- Header -->
+<header class="header">
+  <div class="header-badge">🔥 Специальное предложение</div>
+  <h1>Откройте Секреты<br>Старших Арканов</h1>
+  <p class="header-sub">Научитесь читать Таро за 4 урока и начните практиковать уже сегодня</p>
+</header>
+
+<!-- Cards Showcase -->
+<div class="cards-showcase">
+  <div class="card-item">
+    <div class="card-icon">🌞</div>
+    <div class="card-num">0</div>
+    <div class="card-name">Шут</div>
+  </div>
+  <div class="card-item">
+    <div class="card-icon">🧙‍♀️</div>
+    <div class="card-num">I</div>
+    <div class="card-name">Маг</div>
+  </div>
+  <div class="card-item">
+    <div class="card-icon">🔮</div>
+    <div class="card-num">II</div>
+    <div class="card-name">Верховная Жрица</div>
+  </div>
+  <div class="card-item">
+    <div class="card-icon">👑</div>
+    <div class="card-num">III</div>
+    <div class="card-name">Императрица</div>
+  </div>
+</div>
+
+<!-- Price & Payment -->
+<div class="price-block reveal">
+  <div class="price-old">$49</div>
+  <div class="price-current">$10</div>
+  <div class="price-label">Мини-курс «Старшие Арканы» — 22 карты за 4 урока</div>
+
+  <div class="payment-options">
+    <a href="https://your-stripe-link.com/mini-course" class="payment-btn">
+      💳 Оплатить картой — $10
+    </a>
+    <a href="https://your-paypal-link.com/mini-course" class="payment-btn payment-btn-secondary">
+      🅿️ Оплатить через PayPal
+    </a>
+    <a href="https://your-crypto-link.com/mini-course" class="payment-btn payment-btn-secondary">
+      ₿ Оплатить криптой
+    </a>
+  </div>
+
+  <div class="payment-icons">
+    <span class="payment-icon">💳 Visa</span>
+    <span class="payment-icon">💳 Mastercard</span>
+    <span class="payment-icon">🅿️ PayPal</span>
+    <span class="payment-icon">📱 Apple Pay</span>
+    <span class="payment-icon">📱 Google Pay</span>
+  </div>
+</div>
+
+<!-- What you get -->
+<section class="section reveal">
+  <h2 class="section-title">Что вы получите</h2>
+  <div class="features">
+    <div class="feature">
+      <div class="feature-icon">📚</div>
+      <div class="feature-text">
+        <h3>4 полноценных урока</h3>
+        <p>Подробное изучение всех 22 Старших Арканов — от Шута до Мира</p>
+      </div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🎯</div>
+      <div class="feature-text">
+        <h3>Готов к практике</h3>
+        <p>После курса вы сможете делать расклады для себя и близких</p>
+      </div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">📖</div>
+      <div class="feature-text">
+        <h3>Методичка в PDF</h3>
+        <p>Карта-памятка по каждому Аркану для быстрого справочника</p>
+      </div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">💬</div>
+      <div class="feature-text">
+        <h3>Доступ навсегда</h3>
+        <p>Смотрите уроки в любое время, возвращайтесь к материалам когда угодно</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lessons breakdown -->
+<section class="section reveal">
+  <h2 class="section-title">Программа курса</h2>
+  <div class="lessons">
+    <div class="lesson">
+      <div class="lesson-num">1</div>
+      <div class="lesson-title">Шут — Жрица<br>(0–II)</div>
+    </div>
+    <div class="lesson">
+      <div class="lesson-num">2</div>
+      <div class="lesson-title">Императрица — Иерофант<br>(III–V)</div>
+    </div>
+    <div class="lesson">
+      <div class="lesson-num">3</div>
+      <div class="lesson-title">Влюблённые — Умеренность<br>(VI–XIV)</div>
+    </div>
+    <div class="lesson">
+      <div class="lesson-num">4</div>
+      <div class="lesson-title">Дьявол — Мир<br>(XV–XXI)</div>
+    </div>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section class="section reveal">
+  <h2 class="section-title">💬 Отзывы учеников</h2>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-header">
+        <div class="review-avatar">👩</div>
+        <div class="review-meta">
+          <div class="review-name">Анна К., Москва</div>
+          <div class="review-course">Полный курс Таро</div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+      </div>
+      <div class="review-text">"Начала с мини-курса за $10, чтобы проверить. Уже после первого урока поняла — это моё! Купила полный курс через неделю. Сейчас делаю расклады подругам и даже беру за это деньги. Лучшие вложения в себя!"</div>
+      <div class="review-result">✨ Результат: зарабатывает $300/мес на раскладах</div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-header">
+        <div class="review-avatar">👩</div>
+        <div class="review-meta">
+          <div class="review-name">Марина П., СПб</div>
+          <div class="review-course">Мини-курс + Полный курс</div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+      </div>
+      <div class="review-text">"Обряд на открытие финансовых потоков просто взорвал мою жизнь! Через 2 недели после ритуала получила неожиданное повышение на работе + премию. Карты Таро теперь мой лучший советчик."</div>
+      <div class="review-result">✨ Результат: повышение зарплаты на 40%</div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-header">
+        <div class="review-avatar">👩</div>
+        <div class="review-meta">
+          <div class="review-name">Елена В., Киев</div>
+          <div class="review-course">Полный курс Таро</div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+      </div>
+      <div class="review-text">"Делала приворот по методике из курса — через месяц бывший вернулся и предложил встречаться снова. Защитный обряд помог избавиться от порчи, которую мне сделала соседка. Всё работает на 100%!"</div>
+      <div class="review-result">✨ Результат: вернула отношения + сняла порчу</div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-header">
+        <div class="review-avatar">👩</div>
+        <div class="review-meta">
+          <div class="review-name">Ольга С., Минск</div>
+          <div class="review-course">Мини-курс Старшие Арканы</div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+      </div>
+      <div class="review-text">"За $10 получила больше, чем на курсах за $200! Всё разложено по полочкам, понятно даже для новичка. Уже делаю расклады на 3 карты для подруг. Жду полный курс со скидкой!"</div>
+      <div class="review-result">✨ Результат: освоила расклады за 2 недели</div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-header">
+        <div class="review-avatar">👩</div>
+        <div class="review-meta">
+          <div class="review-name">Татьяна М., Алматы</div>
+          <div class="review-course">Полный курс Таро</div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+      </div>
+      <div class="review-text">"Чистка от порчи спасла мою семью! Муж перестал пить, дети стали спокойнее спать. Присушка на любовь сработала за 3 дня — он сам позвонил первым. Это не магия, это наука, которую преподают здесь!"</div>
+      <div class="review-result">✨ Результат: спасла семью + вернула любовь</div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-header">
+        <div class="review-avatar">👩</div>
+        <div class="review-meta">
+          <div class="review-name">Ирина Д., Екатеринбург</div>
+          <div class="review-course">Полный курс Таро</div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+      </div>
+      <div class="review-text">"Открыла свой Instagram-аккаунт с раскладами Таро. Благодаря курсу у меня уже 5000 подписчиков и стабильный доход. Обряды работают безотказно — клиенты в восторге и возвращаются снова."</div>
+      <div class="review-result">✨ Результат: 5000 подписчиков + доход от раскладов</div>
+    </div>
+  </div>
+</section>
+
+<!-- Upsell -->
+<section class="upsell reveal">
+  <div class="upsell-badge">Полный путь</div>
+  <h2>Продолжите обучение — Полный Курс Таро</h2>
+  <p style="color:rgba(245,240,232,0.7); font-size:15px;">После мини-курса откройте для себя всю магию Таро и эзотерики</p>
+  <ul class="upsell-list">
+    <li>Все 78 карт Таро — полное руководство</li>
+    <li>Привороты и отвороты — работа с отношениями</li>
+    <li>Защитные обряды и чистка от порчи</li>
+    <li>Открытие финансовых потоков и присушки</li>
+    <li>Практические техники и ритуалы</li>
+    <li>Личная поддержка от автора курса</li>
+  </ul>
+  <div class="upsell-price-old">$1 180</div>
+  <div class="upsell-price-new">$589</div>
+  <div class="upsell-save">💎 Экономия $591</div>
+
+  <div class="upsell-payment">
+    <div class="upsell-payment-title">Выберите способ оплаты полного курса:</div>
+    <div class="payment-options">
+      <a href="https://your-stripe-link.com/full-course" class="payment-btn">
+        💳 Оплатить картой — $589
+      </a>
+      <a href="https://your-paypal-link.com/full-course" class="payment-btn payment-btn-secondary">
+        🅿️ Оплатить через PayPal
+      </a>
+      <a href="https://your-crypto-link.com/full-course" class="payment-btn payment-btn-secondary">
+        ₿ Оплатить криптой
+      </a>
+    </div>
+    <div class="payment-icons">
+      <span class="payment-icon">💳 Visa</span>
+      <span class="payment-icon">💳 Mastercard</span>
+      <span class="payment-icon">🅿️ PayPal</span>
+      <span class="payment-icon">📱 Apple Pay</span>
+      <span class="payment-icon">📱 Google Pay</span>
+    </div>
+  </div>
+</section>
+
+<!-- Timer -->
+<section class="section reveal" style="text-align:center;">
+  <h2 class="section-title" style="font-size:22px;">⏳ Предложение ограничено</h2>
+  <div class="timer" id="countdown">
+    <div class="timer-item">
+      <div class="timer-num" id="hours">23</div>
+      <div class="timer-label">Часов</div>
+    </div>
+    <div class="timer-item">
+      <div class="timer-num" id="minutes">59</div>
+      <div class="timer-label">Минут</div>
+    </div>
+    <div class="timer-item">
+      <div class="timer-num" id="seconds">59</div>
+      <div class="timer-label">Секунд</div>
+    </div>
+  </div>
+</section>
+
+<!-- Guarantee -->
+<div class="guarantee reveal">
+  <div class="guarantee-icon">🛡️</div>
+  <h3>Гарантия возврата</h3>
+  <p>Если после первого урока вы поймёте, что курс вам не подходит — вернём деньги в полном объёме. Без вопросов и объяснений.</p>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <p>© 2026 Школа Таро и Эзотерики. Все права защищены.</p>
+  <p style="margin-top:8px;">Этот сайт не является медицинской или юридической консультацией.</p>
+</footer>
+
+<script>
+  // Generate stars
+  const starsContainer = document.getElementById('starsContainer');
+  for (let i = 0; i < 80; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    star.style.left = Math.random() * 100 + '%';
+    star.style.top = Math.random() * 100 + '%';
+    star.style.width = Math.random() * 3 + 1 + 'px';
+    star.style.height = star.style.width;
+    star.style.animationDelay = Math.random() * 2 + 's';
+    star.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+    starsContainer.appendChild(star);
+  }
+
+  // Countdown timer
+  let timeLeft = 24 * 60 * 60 - 1;
+  function updateTimer() {
+    const h = Math.floor(timeLeft / 3600);
+    const m = Math.floor((timeLeft % 3600) / 60);
+    const s = timeLeft % 60;
+    document.getElementById('hours').textContent = String(h).padStart(2, '0');
+    document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+    document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+    if (timeLeft > 0) timeLeft--;
+    else timeLeft = 24 * 60 * 60 - 1;
+  }
+  setInterval(updateTimer, 1000);
+  updateTimer();
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
